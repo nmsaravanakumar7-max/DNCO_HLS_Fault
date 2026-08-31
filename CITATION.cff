@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this reproducibility workflow, cite the associated manuscript and the archived software release."
+title: "DNCO-HLS Fault Vulnerability Reproducibility"
+version: "0.0.1"
+type: software
+authors:
+  - family-names: "Rani"
+    given-names: "M. Thillai"
+  - family-names: "Saravanakumar"
+    given-names: "N. M."
+repository-code: "[insert public GitHub repository URL]"
+# Add the Zenodo DOI after the GitHub release is archived. No DOI is fabricated here.

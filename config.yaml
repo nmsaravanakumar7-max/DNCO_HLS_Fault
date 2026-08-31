@@ -1,0 +1,51 @@
+project:
+  name: DNCO-HLS-Fault-Reproducibility
+  seed: 42
+
+data:
+  expected_designs: 1022
+  independent_test_fraction: 0.10
+  cross_validation_folds: 5
+  max_nodes_reference: 818
+  targets: [CER, DER, SER, HER]
+  cer_log_transform: true
+
+model:
+  convolution_layers: 3
+  hidden_units_candidates: [64, 128]
+  dropout_range: [0.0, 0.40]
+  learning_rate_range: [0.0001, 0.01]
+  weight_decay_range: [0.000001, 0.001]
+  loss: mse
+  global_pool: max
+  activation: relu
+
+training:
+  max_epochs: 1000
+  candidate_epochs: 20
+  early_stopping_patience: 100
+  lr_plateau_patience: 10
+  lr_plateau_factor: 0.5
+  batch_size: 16
+
+cuckoo_search:
+  population_size: 8
+  iterations: 8
+  discovery_probability: 0.25
+  levy_beta: 1.5
+
+quick_preset:
+  demo_designs: 60
+  max_epochs: 10
+  candidate_epochs: 2
+  early_stopping_patience: 3
+  lr_plateau_patience: 2
+  population_size: 2
+  iterations: 1
+  batch_size: 16
+
+speedup:
+  manuscript_table:
+    designs: [100, 1000, 10000, 100000, 1000000]
+    fi_hours: [9, 90, 896, 8960, 89585]
+    prediction_hours: [null, 94, 94.5, 94.5, 95]
